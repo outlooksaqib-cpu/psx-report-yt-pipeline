@@ -1,0 +1,46 @@
+name: PSX Report and Video Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: PSX ticker symbol
+        required: false
+        default: LUCK
+      mode:
+        description: Narration mode
+        type: choice
+        options: [shorts, long]
+        default: shorts
+  schedule:
+    - cron: "30 12 * * 1-5"
+
+permissions:
+  contents: read
+
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Install pipeline
+        run: python -m pip install .
+      - name: Generate research assets
+        env:
+          TICKER: ${{ inputs.ticker || 'LUCK' }}
+          MODE: ${{ inputs.mode || 'shorts' }}
+        run: python -m src.pipeline --ticker "$TICKER" --mode "$MODE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: psx-${{ inputs.ticker || 'LUCK' }}-${{ github.run_id }}
+          path: outputs/
+          if-no-files-found: error
+          retention-days: 14

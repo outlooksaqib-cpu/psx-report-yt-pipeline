@@ -1,0 +1,27 @@
+app:
+  output_dir: outputs
+  log_level: INFO
+  tickers:
+    - LUCK
+    - ENGRO
+    - HBL
+    - OGDC
+  default_ticker: LUCK
+data:
+  history_days: 365
+  request_timeout_seconds: 12
+  fallback_file: ""
+  fallback_format: csv
+media:
+  voice: hi-IN-MadhurNeural
+  shorts_rate: "+6%"
+  shorts_pitch: "+2Hz"
+  long_rate: "+2%"
+  long_pitch: "+0Hz"
+  audio_lufs: -14
+  audio_true_peak: -1.5
+  audio_lra: 11
+  shorts_resolution: [1080, 1920]
+  long_resolution: [1920, 1080]
+  fps: 25
+  transition_seconds: 0.35
